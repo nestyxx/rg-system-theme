@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "RG System – Actualisation et notifications",
+  "version": "3.6.0",
+  "description": "RG System Suite : actualisation automatique de la liste des tickets (compte à rebours) et notifications Windows (création, relance, clôture). Aucun changement visuel, aucune donnée envoyée.",
+  "permissions": ["notifications", "storage"],
+  "background": { "service_worker": "background.js" },
+  "host_permissions": ["https://dashboard.rg-supervision.com/*"],
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": {
+    "default_title": "Actualisation et notifications",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://dashboard.rg-supervision.com/*"],
+      "css": ["lite.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

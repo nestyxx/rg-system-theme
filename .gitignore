@@ -8,3 +8,4 @@ test/fixtures/
 test/forbidden.txt
 communication/
 .playwright-mcp/
+!dist/extension-lite

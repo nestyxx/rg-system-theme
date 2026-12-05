@@ -68,4 +68,17 @@ if (existsSync(path.join(here, 'THIRD-PARTY-NOTICES.md'))) copyFileSync(path.joi
 writeFileSync(path.join(ext, 'theme.css'), css);
 writeFileSync(path.join(ext, 'fonts.css'), fonts);
 
+// 4. Variante « Actualisation et notifications » : dist/extension-lite/. AUCUN habillage (ni thème, ni polices) : le cadran de compte à rebours
+//    de l'actualisation auto et les notifications Windows, rien d'autre. Sources dans src/lite/ ; icônes et version partagées avec l'extension complète.
+const lite = path.join(here, 'dist', 'extension-lite');
+const liteSrc = path.join(here, 'src', 'lite');
+rmSync(lite, { recursive: true, force: true });
+mkdirSync(path.join(lite, 'icons'), { recursive: true });
+const liteManifest = readFileSync(path.join(liteSrc, 'manifest.template.json'), 'utf8').replaceAll('__VERSION__', pkg.version);
+JSON.parse(liteManifest);
+writeFileSync(path.join(lite, 'manifest.json'), liteManifest);
+for (const f of ['content.js', 'background.js', 'popup.html', 'popup.css', 'popup.js', 'lite.css']) copyFileSync(path.join(liteSrc, f), path.join(lite, f));
+for (const f of readdirSync(path.join(here, 'src', 'extension', 'icons'))) copyFileSync(path.join(here, 'src', 'extension', 'icons', f), path.join(lite, 'icons', f));
+
 console.log(`OK  dist/extension/  (CSS ${(css.length / 1024).toFixed(1)} Ko, polices ${(fonts.length / 1024).toFixed(0)} Ko)`);
+console.log('OK  dist/extension-lite/');

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Actualisation et notifications</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="mark">RG</span>
+    <div>
+      <h1>Actualisation et notifications</h1>
+      <p>RG System Suite · aucun changement visuel</p>
+    </div>
+  </header>
+
+  <main>
+    <label class="row switch">
+      <span><strong>Actualisation auto des tickets</strong><small>Rafraîchit la liste (compte à rebours près du bouton) sans recharger la plateforme</small></span>
+      <input type="checkbox" id="autoReload">
+    </label>
+
+    <section>
+      <h2>Notifications Windows</h2>
+      <label class="row switch">
+        <span><strong>Prévenir des tickets</strong><small>Gardez un onglet RG System ouvert (il peut être réduit).</small></span>
+        <input type="checkbox" id="notify">
+      </label>
+      <div id="kinds">
+        <label class="row switch sub"><span>Nouveau ticket</span><input type="checkbox" id="nNew"></label>
+        <label class="row switch sub"><span>Relance</span><input type="checkbox" id="nRaise"></label>
+        <label class="row switch sub"><span>Clôture</span><input type="checkbox" id="nClose"></label>
+      </div>
+      <button type="button" class="ghost" id="test">Envoyer une notification de test</button>
+      <p id="testResult" class="hint" hidden></p>
+    </section>
+
+    <section>
+      <h2>État</h2>
+      <p id="status" class="hint">Aucun relevé pour l'instant : ouvrez RG System.</p>
+      <p id="perm" class="hint"></p>
+    </section>
+  </main>
+
+  <footer>
+    <span id="ver"></span>
+    <span>Pas de notification affichée ? Windows › Système › Notifications › Microsoft Edge (activé) et « Ne pas déranger » désactivé.</span>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

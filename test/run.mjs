@@ -49,6 +49,29 @@ for (const f of new Set(refs)) check(existsSync(path.join(ext, f)), `fichier pr�
 const hosts = [...(manifest.host_permissions || []), ...(manifest.content_scripts || []).flatMap((c) => c.matches)];
 check(hosts.length > 0 && hosts.every((h) => h === 'https://dashboard.rg-supervision.com/*'), 'accès limité à dashboard.rg-supervision.com');
 
+// 2b. Variante « Actualisation et notifications » (dist/extension-lite) : aucun habillage, seulement le cadran + les notifications
+console.log('Variante légère');
+for (const f of ['content.js', 'popup.js', 'background.js']) {
+  try { execFileSync(process.execPath, ['--check', path.join(root, 'src', 'lite', f)], { stdio: 'pipe' }); ok('syntaxe lite/' + f); } catch (e) { ko('syntaxe lite/' + f + ' : ' + String(e.stderr).slice(0, 200)); }
+}
+{
+  const lext = path.join(root, 'dist', 'extension-lite');
+  let lm = {};
+  try { lm = JSON.parse(read('dist', 'extension-lite', 'manifest.json')); ok('manifest lite : JSON valide'); } catch (e) { ko('manifest lite illisible : ' + e.message); }
+  check(lm.manifest_version === 3 && lm.version === pkg.version, 'manifest lite : MV3, version ' + lm.version + ' = package.json');
+  const lrefs = [...Object.values(lm.icons || {}), (lm.action || {}).default_popup, (lm.background || {}).service_worker, ...(lm.content_scripts || []).flatMap((c) => [...(c.css || []), ...(c.js || [])])].filter(Boolean);
+  for (const f of new Set(lrefs)) check(existsSync(path.join(lext, f)), 'lite : fichier présent : ' + f);
+  const lhosts = [...(lm.host_permissions || []), ...(lm.content_scripts || []).flatMap((c) => c.matches)];
+  check(lhosts.length > 0 && lhosts.every((h) => h === 'https://dashboard.rg-supervision.com/*'), 'lite : accès limité à dashboard.rg-supervision.com');
+  check(JSON.stringify([...(lm.permissions || [])].sort()) === JSON.stringify(['notifications', 'storage']), 'lite : permissions minimales (notifications, storage)');
+  const lcss = read('dist', 'extension-lite', 'lite.css');
+  const lsel = [...lcss.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim());
+  check(lsel.length > 0 && lsel.every((s) => /^\.refresh-widget\[data-rgx-ar\]/.test(s)), 'lite : le CSS ne touche que le cadran (.refresh-widget[data-rgx-ar])');
+  check(!/url\(|@import|@font-face/.test(lcss), 'lite : aucune police ni ressource dans le CSS');
+  const ljs = read('dist', 'extension-lite', 'content.js');
+  check(!/setAttribute\('data-rgx(?!-ar)/.test(ljs) && !/documentElement/.test(ljs), "lite : aucun attribut d'habillage posé sur la page");
+}
+
 // 3. CSS : pas de ressource externe
 console.log('CSS livré');
 const css = read('dist', 'extension', 'theme.css') + read('dist', 'extension', 'fonts.css');

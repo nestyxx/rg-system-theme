@@ -1,0 +1,16 @@
+/* Variante « Actualisation et notifications » : AUCUN changement visuel de RG System.
+   Seul ajout : le petit cadran (pastille) à côté du bouton « Actualisation auto » de la liste des tickets,
+   qui indique le temps restant avant la prochaine actualisation (« 42 s », « … » = attend que vous ayez fini d'agir). */
+.refresh-widget[data-rgx-ar]::after {
+  content: attr(data-rgx-ar);
+  display: inline-block;
+  min-width: 34px;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #0b6e8f;
+  color: #fff;
+  font: 600 11px/1.6 system-ui, "Segoe UI", sans-serif;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

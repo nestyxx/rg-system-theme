@@ -383,7 +383,7 @@
       const a = document.activeElement;
       if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
       if (document.querySelector('.modal.in, .modal.show, .bootstrap-datetimepicker-widget, tr.ticket-detail-open-top')) return;   // détail ou fenêtre ouverts : on ne les écrase pas
-      const link = document.querySelector('#menu-tickets > a');
+      const link = document.querySelector('#menu-details a[href$="/page/ticket"]') || document.querySelector('#menu-tickets > a');   // menu React actuel, ancien menu en repli
       if (!link) return;
       lastRun = Date.now();
       console.info('[RG thème Arobase] actualisation de la liste des tickets');
@@ -421,7 +421,14 @@
     const ntHasBg = typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.sendMessage === 'function';
     const ntOn = () => ntHasBg && get('rgx.notify', '0') === '1';
     const ntKind = (k) => get('rgx.notify.' + k, '1') !== '0';
-    const ntRootNode = () => { const li = document.querySelector('#tree-widget li[id], #tree li[id]'); return li && /^\d+$/.test(li.id) ? li.id : ''; };
+    // Nœud racine : arborescence React actuelle (data-node-id de la première ligne), ancien arbre (li[id]) en repli ; le dernier connu est mémorisé.
+    const ntRootNode = () => {
+      const el = document.querySelector('#tree [data-testid="tree-node"][data-node-id]') || document.querySelector('#tree-widget li[id], #tree li[id]');
+      const id = el ? (el.getAttribute('data-node-id') || el.id) : '';
+      const row = el && el.closest ? el.closest('[role="treeitem"]') : null;
+      if (/^\d+$/.test(id) && (!row || row.getAttribute('aria-level') === '1')) set('rgx.rootNode', id);
+      return get('rgx.rootNode', '');
+    };
     const ntDate = (s) => { const m = /(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/.exec(s || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]).getTime() : 0; };
     function ntParse(html) {
       const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -430,11 +437,11 @@
       const items = {};
       let last = '';
       if (table) {
-        const heads = [...table.querySelectorAll('tr:first-child > th')].map((th) => th.textContent.replace(/s+/g, ' ').trim().toLowerCase());
+        const heads = [...table.querySelectorAll('tr:first-child > th')].map((th) => th.textContent.replace(/\s+/g, ' ').trim().toLowerCase());
         const col = (name) => heads.findIndex((h) => h.startsWith(name));
         const ix = { num: col('numéro'), node: col('nœud'), agent: col('agent'), date: col('date'), title: col('titre'), raise: col('relance') };
         table.querySelectorAll('tr.ticket[data-ticket]').forEach((tr) => {
-          const td = tr.children, txt = (i) => (i >= 0 && td[i] ? td[i].textContent.replace(/s+/g, ' ').trim() : '');
+          const td = tr.children, txt = (i) => (i >= 0 && td[i] ? td[i].textContent.replace(/\s+/g, ' ').trim() : '');
           const nodeA = ix.node >= 0 && td[ix.node] ? td[ix.node].querySelector('a[href^="#/node/"]') : null;
           const crit = /criticality-color-critical/.test(tr.innerHTML) ? 3 : /criticality-color-medium/.test(tr.innerHTML) ? 2 : 1;
           last = tr.getAttribute('data-ticket');

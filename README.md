@@ -52,6 +52,15 @@ Le style reprend celui de **Webgest**, l'outil interne d'Arobase (style « Obsid
 
 À savoir : l'extension est chargée **depuis le dossier** (ne pas le déplacer). Edge peut proposer de désactiver les extensions du mode développeur au démarrage : refuser, ou la réactiver dans `edge://extensions`. Un déploiement à plusieurs passe par le Microsoft Edge Add-ons store ou une stratégie d'entreprise.
 
+### Variante sans habillage : « Actualisation et notifications »
+
+Le site de RG System a reçu sa propre refonte : si vous n'avez **plus besoin du thème**, une seconde extension, publiée dans la même release (`rg-system-actualisation-<version>.zip`, dossier `dist/extension-lite` après `npm run build`), ne garde que ce que RG ne fait pas :
+
+- **le cadran d'actualisation** : à côté du bouton « Actualisation auto » de la liste des tickets, une pastille indique le temps restant (« 42 s ») avant la prochaine actualisation de la liste, faite sans recharger la plateforme ;
+- **les notifications Windows** (via Edge) à la création, la relance et la clôture d'un ticket, activées par défaut, avec un bouton de test et un diagnostic dans le panneau de l'extension.
+
+Aucun changement visuel : pas de feuille de style sur la page (hors la pastille), pas de police. Installation identique (étapes ci-dessus avec ce dossier). **Ne chargez pas les deux extensions en même temps** (elles feraient chacune l'actualisation et les notifications). Si aucune notification n'apparaît : bouton de test du panneau, puis Windows › Système › Notifications › Microsoft Edge (activé) et « Ne pas déranger » désactivé.
+
 ## Utilisation
 
 Cliquer sur l'icône de l'extension ouvre le panneau de réglages. Raccourcis :

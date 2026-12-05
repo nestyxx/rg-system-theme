@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 3.6.0 — 2026-12-05
+
+- **Nouvelle variante « RG System – Actualisation et notifications »** (`dist/extension-lite`, zip `rg-system-actualisation-<version>.zip` dans la release), pour qui n'a plus besoin du thème : aucun habillage, seulement le cadran d'actualisation (pastille de compte à rebours près du bouton « Actualisation auto ») et les notifications Windows. Réglages dans `chrome.storage.local` (le panneau fonctionne sans onglet RG), notifications **activées par défaut**, notification de bienvenue à l'installation, bouton de test, état du dernier relevé et autorisation d'Edge dans le panneau, permissions réduites à `notifications` et `storage`.
+- **Refonte de l'interface de RG System : deux repères cassés, corrigés (extension complète et variante).** Le menu n'a plus d'entrée `#menu-tickets` (l'actualisation douce ne cliquait sur rien) et l'arborescence React n'a plus de `li[id]` (le nœud racine n'était jamais trouvé : **aucune notification n'était jamais envoyée**). L'entrée « Tickets » est maintenant le lien `#menu-details a[href$="/page/ticket"]` et le nœud racine se lit dans `data-node-id` de la première ligne de l'arbre (dernier identifiant connu mémorisé). La liste des tickets (`/action/page/ticket/filter`, colonnes, pagination) est inchangée.
+- Vérifié sur le site réel (compte avec SSO Microsoft 365) : le bouton « Actualisation auto » d'origine est réactivé par l'extension après chaque rechargement, le cadran décompte, la liste est relue chaque minute et l'état de surveillance survit au rechargement complet de la page par RG (renouvellement de session Microsoft, toutes les 1 à 3 minutes, **avec ou sans extension**).
+- **Correction (extension complète et variante)** : dans le relevé des tickets, une expression régulière `/s+/g` (au lieu de `/\s+/g`) remplaçait chaque lettre « s » par une espace dans les textes des notifications (« Mi e à jour », « Serveur » → « erveur »).
+
+
 ## 3.5.0 — 2026-10-19
 
 - **Menu plus aéré, comme celui de Webgest** (style Arobase) : menu étendu à **220 px** (200 d'origine) et rail de **60 px** (40 d'origine) avec des pastilles de 40 x 38 px et 3 px d'écart ; entrées étendues de 38 px. Le bouton « Style » du bas et le volet qui s'ouvre à côté d'une icône suivent. Le style « RG System revisité » garde les dimensions d'origine.
