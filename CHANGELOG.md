@@ -16,6 +16,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
 ### Corrigé
 
 - Adresse IP d'exemple de `tests/surfaces.html` remplacée par une adresse de documentation (`192.0.2.10`).
+- Lien cassé vers `THIRD-PARTY-NOTICES.md` dans `docs/DEVELOPPEMENT.md`.
 
 ## 3.6.2 — 2026-12-05
 

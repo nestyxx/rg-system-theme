@@ -119,7 +119,7 @@ Limites connues :
 
 ## Crédits et licences
 
-Polices Inter, Space Grotesk et JetBrains Mono (OFL), tracés d'icônes Lucide (ISC), Tailwind CSS (MIT) : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). « RG System » appartient à son éditeur ; ce projet est un habillage non officiel.
+Polices Inter, Space Grotesk et JetBrains Mono (OFL), tracés d'icônes Lucide (ISC), Tailwind CSS (MIT) : voir [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). « RG System » appartient à son éditeur ; ce projet est un habillage non officiel.
 
 ## Variante « Actualisation et notifications » (`src/lite/`)
 
