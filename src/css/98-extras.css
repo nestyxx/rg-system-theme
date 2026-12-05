@@ -132,12 +132,13 @@ html[data-rgx] .refresh-widget[data-rgx-ar]::after {
   content: attr(data-rgx-ar);
   display: inline-block;
   min-width: 34px;
-  margin-left: 8px;
-  padding: 1px 8px;
+  margin: -3px 0 -3px 8px;   /* la pastille ne doit pas agrandir le bouton */
+  padding: 0 8px;
+  vertical-align: middle;
   border-radius: 999px;
   background: var(--rgx-brand);
   color: var(--rgx-brand-ink);
-  font: 600 11px/1.6 var(--font-sans);
+  font: 600 11px/16px var(--font-sans);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }

@@ -5,12 +5,13 @@
   content: attr(data-rgx-ar);
   display: inline-block;
   min-width: 34px;
-  margin-left: 8px;
-  padding: 1px 8px;
+  margin: -3px 0 -3px 8px;   /* la pastille ne doit pas agrandir le bouton (30 px comme « Créer », « Filtres ») */
+  padding: 0 8px;
+  vertical-align: middle;
   border-radius: 999px;
   background: #0b6e8f;
   color: #fff;
-  font: 600 11px/1.6 system-ui, "Segoe UI", sans-serif;
+  font: 600 11px/16px system-ui, "Segoe UI", sans-serif;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }

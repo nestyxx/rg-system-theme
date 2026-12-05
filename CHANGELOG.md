@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 3.6.2 — 2026-12-05
+
+- **Cadran d'actualisation : la ligne du bouton était trop haute.** La pastille de compte à rebours agrandissait le bouton « Actualisation auto » de 1,6 px (31,6 px contre 30 px pour « Créer » et « Filtres »), ce qui décalait la barre. Hauteur de ligne de 16 px, marges négatives et alignement centré : le bouton garde ses 30 px (mesuré sur le site réel). Variante et extension complète.
+
 ## 3.6.1 — 2026-12-05
 
 - Publication : la release n'embarquait que le zip du thème ; le zip de la variante « Actualisation et notifications » (`rg-system-actualisation-<version>.zip`) est maintenant joint lui aussi. Aucun changement dans les extensions.
