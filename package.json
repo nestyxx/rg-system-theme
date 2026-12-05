@@ -1,7 +1,7 @@
 {
   "name": "rg-system-theme",
   "version": "3.6.2",
-  "description": "Thème moderne (clair / sombre) pour RG System Suite : extension Edge / Chrome, côté navigateur uniquement",
+  "description": "Extensions Edge / Chrome pour RG System Suite : actualisation automatique des tickets, notifications Windows et thème clair / sombre (non officiel, côté navigateur uniquement)",
   "author": "Arobase",
   "license": "MIT",
   "homepage": "https://github.com/nestyxx/rg-system-theme#readme",
@@ -21,15 +21,16 @@
     "tailwindcss",
     "manifest-v3",
     "msp",
-    "supervision"
+    "supervision",
+    "notifications"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "build": "node build.mjs",
-    "serve": "node dev/serve.mjs",
-    "test": "node test/run.mjs",
+    "serve": "node scripts/serveur-test.mjs",
+    "test": "node tests/run.mjs",
     "icons": "node scripts/make-icons.mjs",
     "pack": "node scripts/pack.mjs"
   },

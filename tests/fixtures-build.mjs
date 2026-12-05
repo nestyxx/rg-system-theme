@@ -1,9 +1,9 @@
 // Transforme une capture de page RG System (JSON produit par le script de capture) en page HTML
-// autonome dans test/fixtures/ : DOM + CSS effectif + sprites/polices en fichiers locaux.
+// autonome dans tests/fixtures/ : DOM + CSS effectif + sprites/polices en fichiers locaux.
 //
-//   node test/fixtures-build.mjs <fichier-capture> <nom>      ex. : ... tickets
+//   node tests/fixtures-build.mjs <fichier-capture> <nom>      ex. : ... tickets
 //
-// Les fixtures ne sont PAS versionnées (test/fixtures/ est dans .gitignore) : même anonymisées,
+// Les fixtures ne sont PAS versionnées (tests/fixtures/ est dans .gitignore) : même anonymisées,
 // elles reproduisent l'interface d'un compte client réel.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const [, , file, nameArg] = process.argv;
 if (!file) {
-  console.error('Usage : node test/fixtures-build.mjs <fichier-capture> [nom]');
+  console.error('Usage : node tests/fixtures-build.mjs <fichier-capture> [nom]');
   process.exit(1);
 }
 
@@ -120,4 +120,4 @@ ${body}
 
 const outDir = path.join(here, 'fixtures');
 writeFileSync(path.join(outDir, `${name}.html`), html);
-console.log(`OK  test/fixtures/${name}.html  (${(html.length / 1024).toFixed(0)} Ko, ${Object.keys(urlMap).length} ressources)`);
+console.log(`OK  tests/fixtures/${name}.html  (${(html.length / 1024).toFixed(0)} Ko, ${Object.keys(urlMap).length} ressources)`);

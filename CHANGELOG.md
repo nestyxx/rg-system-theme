@@ -1,41 +1,80 @@
 # Journal des modifications
 
+Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/), dates AAAA-MM-JJ. Les versions antérieures à 3.4.0 gardent leur rédaction d'origine.
+
+## Non publié
+
+### Ajouté
+
+- `branding/icone.svg` (icône du dépôt) et captures du cadran d'actualisation et de la notification Windows (`docs/captures/`).
+
+### Modifié
+
+- Rangement du dépôt, sans nouvelle version : README refait pour les deux extensions (modèle MailBridge : dépannage, limites, organisation du dépôt) ; `test/` devient `tests/`, `dev/serve.mjs` devient `scripts/serveur-test.mjs`, `docs/img/` devient `docs/captures/` ; guide du développeur et SECURITY.md complétés pour la variante « Actualisation et notifications ».
+- Retirés du dépôt et rangés hors dépôt (`_archives/`, ignoré par Git) : la maquette de l'ancien thème, les documents de propositions à l'éditeur de RG, les anciennes captures du thème et leur script de génération.
+
+### Corrigé
+
+- Adresse IP d'exemple de `tests/surfaces.html` remplacée par une adresse de documentation (`192.0.2.10`).
+
 ## 3.6.2 — 2026-12-05
+
+### Corrigé
 
 - **Cadran d'actualisation : la ligne du bouton était trop haute.** La pastille de compte à rebours agrandissait le bouton « Actualisation auto » de 1,6 px (31,6 px contre 30 px pour « Créer » et « Filtres »), ce qui décalait la barre. Hauteur de ligne de 16 px, marges négatives et alignement centré : le bouton garde ses 30 px (mesuré sur le site réel). Variante et extension complète.
 
 ## 3.6.1 — 2026-12-05
 
+### Corrigé
+
 - Publication : la release n'embarquait que le zip du thème ; le zip de la variante « Actualisation et notifications » (`rg-system-actualisation-<version>.zip`) est maintenant joint lui aussi. Aucun changement dans les extensions.
 
 ## 3.6.0 — 2026-12-05
 
+### Ajouté
+
 - **Nouvelle variante « RG System – Actualisation et notifications »** (`dist/extension-lite`, zip `rg-system-actualisation-<version>.zip` dans la release), pour qui n'a plus besoin du thème : aucun habillage, seulement le cadran d'actualisation (pastille de compte à rebours près du bouton « Actualisation auto ») et les notifications Windows. Réglages dans `chrome.storage.local` (le panneau fonctionne sans onglet RG), notifications **activées par défaut**, notification de bienvenue à l'installation, bouton de test, état du dernier relevé et autorisation d'Edge dans le panneau, permissions réduites à `notifications` et `storage`.
+
+### Corrigé
+
 - **Refonte de l'interface de RG System : deux repères cassés, corrigés (extension complète et variante).** Le menu n'a plus d'entrée `#menu-tickets` (l'actualisation douce ne cliquait sur rien) et l'arborescence React n'a plus de `li[id]` (le nœud racine n'était jamais trouvé : **aucune notification n'était jamais envoyée**). L'entrée « Tickets » est maintenant le lien `#menu-details a[href$="/page/ticket"]` et le nœud racine se lit dans `data-node-id` de la première ligne de l'arbre (dernier identifiant connu mémorisé). La liste des tickets (`/action/page/ticket/filter`, colonnes, pagination) est inchangée.
 - Vérifié sur le site réel (compte avec SSO Microsoft 365) : le bouton « Actualisation auto » d'origine est réactivé par l'extension après chaque rechargement, le cadran décompte, la liste est relue chaque minute et l'état de surveillance survit au rechargement complet de la page par RG (renouvellement de session Microsoft, toutes les 1 à 3 minutes, **avec ou sans extension**).
 - **Correction (extension complète et variante)** : dans le relevé des tickets, une expression régulière `/s+/g` (au lieu de `/\s+/g`) remplaçait chaque lettre « s » par une espace dans les textes des notifications (« Mi e à jour », « Serveur » → « erveur »).
 
-
 ## 3.5.0 — 2026-10-19
+
+### Modifié
 
 - **Menu plus aéré, comme celui de Webgest** (style Arobase) : menu étendu à **220 px** (200 d'origine) et rail de **60 px** (40 d'origine) avec des pastilles de 40 x 38 px et 3 px d'écart ; entrées étendues de 38 px. Le bouton « Style » du bas et le volet qui s'ouvre à côté d'une icône suivent. Le style « RG System revisité » garde les dimensions d'origine.
   - Technique : les largeurs de RG sont codées en dur à plusieurs endroits (menu, rail, logo, volet, poignée de l'arborescence, rail de l'arborescence en superposition) ; elles passent par les jetons `--rgx-menu-w` et `--rgx-rail-w` (200 / 40 px en repli dans les modules partagés). La barre de défilement du rail (écran bas) est masquée : elle prenait 10 px des 60 et créait un défilement horizontal.
 
 ## 3.4.3 — 2026-10-18
 
+### Corrigé
+
 - **Étiquettes d'état neutres** (« Mis à jour », « Pas installé », « Désactivé »…) : la règle des étiquettes sans variante leur laissait un fond et un anneau intérieur qui se voyaient comme un filet sous le texte, et leur hauteur de ligne (12 px pour un texte de 12 px, avec rognage) coupait jambages et accents. Point gris + texte, sans filet, hauteur de ligne de 16 px.
 
 ## 3.4.2 — 2026-10-18
 
+### Modifié
+
 - **Fiche agent : le premier bloc** (date d'installation, type d'agent, version, IP, proxy) était une pile de lignes grises sans cadre, alors que « Informations » juste dessous est une carte. Il devient une carte identique (bord, rayon, fond) avec les mêmes lignes zébrées discrètes.
 
 ## 3.4.1 — 2026-10-18
+
+### Corrigé
 
 - **Menu réduit : filet vertical interrompu sur le haut.** Les blocs de l'en-tête du menu (logo, bouton, recherche) font 40 px dans un menu de 39 px utiles et recouvraient le filet de droite jusqu'à environ 90 px du haut. Le filet est redessiné par-dessus (style Arobase), continu sur toute la hauteur, en clair et en sombre.
 
 ## 3.4.0 — 2026-10-18
 
 Passe d'uniformisation sur le site réel (retours détaillés, page par page).
+
+### Modifié
+
+- Technique : jetons `--rgx-th-bg`, `--rgx-th-ink` et `--rgx-th-line` (teinte d'en-tête dérivée de la couleur du module) lus par `99-coherence.css` avec repli sur les gris du style « RG System revisité ».
+
+### Corrigé
 
 - **Infobulles** (nom du nœud au survol d'une synthèse, « Actualiser », « Trier »…) : elles étaient blanches avec une flèche noire (une règle des fenêtres flottantes les écrasait) ; elles sont maintenant en encre inversée, flèche assortie, partout, comme dans le Pedigree.
 - **Fenêtre d'agent** (survol d'un nom d'hôte) : trois couches imbriquées (conteneur carré avec ombre, couche de 4 px, carte de 14 px) laissaient voir un coin carré derrière le coin arrondi. Une seule enveloppe porte bord, rayon et ombre.
@@ -45,7 +84,6 @@ Passe d'uniformisation sur le site réel (retours détaillés, page par page).
 - **Boutons d'icônes des listes** (actualiser, densité, exporter, colonnes) : boutons carrés séparés, comme ceux des cartes.
 - **Onglets « Courant / Tous »** (Custom scripts) : la piste était grise opaque ; elle reprend le rail clair des autres onglets (le sélecteur « Switch » de RG contenait le commutateur de vues et lui donnait son fond).
 - **Tableaux et listes qui n'étaient pas stylés** : Actions › Services (carte, en-tête teinté, filets, boutons d'action alignés et lisibles), Données › Services (tableau dont l'en-tête est la première ligne), Gestion › Utilisateurs, Journal d'événements, Alertes › Communication et Configuration › Plugins (bandeau d'en-tête teinté, intitulés alignés sur les colonnes), listes zébrées (plus de bandes grises).
-- Technique : jetons `--rgx-th-bg`, `--rgx-th-ink` et `--rgx-th-line` (teinte d'en-tête dérivée de la couleur du module) lus par `99-coherence.css` avec repli sur les gris du style « RG System revisité ».
 
 ## 3.3.1 — 2026-10-18
 

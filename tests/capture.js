@@ -5,9 +5,9 @@
 //        localStorage.__rgxAnon = JSON.stringify([['Prénom\\s+NOM', 'UTILISATEUR 1'], ['societe\\.fr', 'example.test']])
 //      Les noms de nœuds de l'arborescence (clients) sont TOUJOURS remplacés par « CLIENT 01… » ; le nœud racine devient « MSP DEMO ».
 //   2. Coller ce fichier, puis :   const cap = await rgxCapture('#/node/root/page/views/sum/servers');
-//   3. Enregistrer `cap` (chaîne JSON) dans un fichier et le convertir :  node test/fixtures-build.mjs <fichier>
+//   3. Enregistrer `cap` (chaîne JSON) dans un fichier et le convertir :  node tests/fixtures-build.mjs <fichier>
 //
-// Rien de ce qui est capturé ne doit être versionné : test/fixtures/ est dans .gitignore.
+// Rien de ce qui est capturé ne doit être versionné : tests/fixtures/ est dans .gitignore.
 async function rgxCapture(route) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   if (route) { location.hash = route; await sleep(1200); }

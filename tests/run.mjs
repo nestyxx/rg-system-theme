@@ -3,7 +3,7 @@
 //  2. manifest.json : JSON valide, version = package.json, tous les fichiers référencés existent ;
 //  3. aucune ressource externe dans le CSS livré (CSP : pas de CDN) ;
 //  4. contraste WCAG AA (4,5:1) des couples de couleurs du thème clair ET sombre ;
-//  5. aucun nom de client / donnée réelle dans les fichiers versionnés (liste dans test/forbidden.txt, non versionnée).
+//  5. aucun nom de client / donnée réelle dans les fichiers versionnés (liste dans tests/forbidden.txt, non versionnée).
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -127,10 +127,10 @@ console.log('Données sensibles');
   }
   check(mails.length === 0, 'aucune adresse e-mail réelle dans les fichiers suivis' + (mails.length ? ' → ' + [...new Set(mails)].slice(0, 3).join(' ; ') : ''));
 }
-const forbiddenFile = path.join(root, 'test', 'forbidden.txt');
+const forbiddenFile = path.join(root, 'tests', 'forbidden.txt');
 if (existsSync(forbiddenFile)) {
-  const words = read('test', 'forbidden.txt').split('\n').map((s) => s.trim()).filter(Boolean);
-  const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter((f) => f && !f.startsWith('node_modules') && !/\.(png|woff2?)$/.test(f) && f !== 'test/forbidden.txt');
+  const words = read('tests', 'forbidden.txt').split('\n').map((s) => s.trim()).filter(Boolean);
+  const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter((f) => f && !f.startsWith('node_modules') && !/\.(png|woff2?)$/.test(f) && f !== 'tests/forbidden.txt');
   const hits = [];
   for (const f of tracked) {
     if (!existsSync(path.join(root, f)) || statSync(path.join(root, f)).size > 3_000_000) continue;
@@ -139,7 +139,7 @@ if (existsSync(forbiddenFile)) {
   }
   check(hits.length === 0, `aucune occurrence des ${words.length} termes interdits` + (hits.length ? ' → ' + hits.slice(0, 3).join(' ; ') : ''));
 } else {
-  console.log('  - test/forbidden.txt absent : contrôle ignoré');
+  console.log('  - tests/forbidden.txt absent : contrôle ignoré');
 }
 
 console.log(failed ? `\n${failed} échec(s)` : '\nTout est vert.');

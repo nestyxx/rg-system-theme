@@ -2,9 +2,8 @@
 
 Guide technique du projet (architecture, ajout d'un écran, banc de test). Présentation et installation : [README](../README.md).
 
-- Maquette de référence : [`maquette/direction.html`](../maquette/direction.html)
-- Document pour l'équipe RG System : [`PROPOSITION-RG.md`](PROPOSITION-RG.md)
 - Historique : [CHANGELOG](../CHANGELOG.md)
+- Variante sans habillage (actualisation et notifications) : section « Variante » plus bas
 
 ## Mise à jour du thème
 
@@ -58,7 +57,7 @@ thème). Le script de mesure tient en une trentaine de lignes ; il s'exécute da
 | `src/extension/manifest.template.json` | Manifest V3 (version injectée par le build) |
 | `src/extension/icons/` | Icônes de l'extension (générées par `npm run icons`) |
 | `build.mjs`, `scripts/` | Assemblage, génération des icônes, empaquetage |
-| `dev/serve.mjs`, `test/` | Banc de test local (voir plus bas) |
+| `scripts/serveur-test.mjs`, `tests/` | Banc de test local (voir plus bas) |
 
 ## Ajouter ou corriger un écran
 
@@ -76,11 +75,11 @@ Les écrans de RG System ne sont pas accessibles sans compte : le projet fournit
 npm run serve    # http://localhost:4173/  -> liste des pages ; ?theme=dark pour le sombre
 ```
 
-- `test/harness.html` : mini-DOM de RG (`?off=1` pour tester l'interrupteur).
-- `test/fixtures/` : pages RG capturées (≈ 70 écrans : Vues, Pedigree, Données, Actions, Backup, Configuration, Gestion, Réseau, Cybersecurity, Téléchargements, profil, recherche…). **Non versionné** (`.gitignore`) : même anonymisées, ces pages reproduisent l'interface d'un compte réel.
-- Pour (re)générer des pages : coller `test/capture.js` dans la console de RG System (connecté), appeler `await rgxCapture('#/node/root/page/…')`, enregistrer le JSON obtenu, puis `node test/fixtures-build.mjs <fichier>` (ou `node test/fixtures-all.mjs <dossier>` pour un lot). Les noms de clients de l'arborescence sont remplacés par « CLIENT 01… » ; des règles supplémentaires (noms de personnes) se déclarent dans `localStorage.__rgxAnon`.
-- `test/surfaces.html` : balisage fictif (relevé sur le site réel) de la fenêtre d'agent, du menu du profil, de la bibliothèque de scripts, des boucliers Windows Update ; `?view=login` pour la page de connexion, `?theme=dark` pour le sombre.
-- `test/scan.js` : balayage automatique d'une ou plusieurs pages (texte à contraste < 3:1, grandes surfaces claires en sombre) — voir l'en-tête du fichier.
+- `tests/harness.html` : mini-DOM de RG (`?off=1` pour tester l'interrupteur).
+- `tests/fixtures/` : pages RG capturées (≈ 70 écrans : Vues, Pedigree, Données, Actions, Backup, Configuration, Gestion, Réseau, Cybersecurity, Téléchargements, profil, recherche…). **Non versionné** (`.gitignore`) : même anonymisées, ces pages reproduisent l'interface d'un compte réel.
+- Pour (re)générer des pages : coller `tests/capture.js` dans la console de RG System (connecté), appeler `await rgxCapture('#/node/root/page/…')`, enregistrer le JSON obtenu, puis `node tests/fixtures-build.mjs <fichier>` (ou `node tests/fixtures-all.mjs <dossier>` pour un lot). Les noms de clients de l'arborescence sont remplacés par « CLIENT 01… » ; des règles supplémentaires (noms de personnes) se déclarent dans `localStorage.__rgxAnon`.
+- `tests/surfaces.html` : balisage fictif (relevé sur le site réel) de la fenêtre d'agent, du menu du profil, de la bibliothèque de scripts, des boucliers Windows Update ; `?view=login` pour la page de connexion, `?theme=dark` pour le sombre.
+- `tests/scan.js` : balayage automatique d'une ou plusieurs pages (texte à contraste < 3:1, grandes surfaces claires en sombre) — voir l'en-tête du fichier.
 
 ## Tests automatiques
 
@@ -88,7 +87,7 @@ npm run serve    # http://localhost:4173/  -> liste des pages ; ?theme=dark pour
 npm test
 ```
 
-Vérifie : le build, la validité du manifest (version, fichiers référencés, accès limité à `dashboard.rg-supervision.com`), l'absence de ressource externe dans le CSS livré, que **toutes** les règles sont sous `html[data-rgx]` (le thème ne peut pas déborder), et le **contraste WCAG AA (4,5:1)** de toutes les paires de couleurs du thème clair et du thème sombre. Un fichier facultatif `test/forbidden.txt` (non versionné : un terme par ligne, p. ex. des noms de clients) fait échouer le test si l'un de ces termes apparaît dans un fichier versionné.
+Vérifie : le build, la validité du manifest (version, fichiers référencés, accès limité à `dashboard.rg-supervision.com`), l'absence de ressource externe dans le CSS livré, que **toutes** les règles sont sous `html[data-rgx]` (le thème ne peut pas déborder), et le **contraste WCAG AA (4,5:1)** de toutes les paires de couleurs du thème clair et du thème sombre. Un fichier facultatif `tests/forbidden.txt` (non versionné : un terme par ligne, p. ex. des noms de clients) fait échouer le test si l'un de ces termes apparaît dans un fichier versionné.
 
 ## État de vérification
 
@@ -121,3 +120,25 @@ Limites connues :
 ## Crédits et licences
 
 Polices Inter, Space Grotesk et JetBrains Mono (OFL), tracés d'icônes Lucide (ISC), Tailwind CSS (MIT) : voir [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). « RG System » appartient à son éditeur ; ce projet est un habillage non officiel.
+
+## Variante « Actualisation et notifications » (`src/lite/`)
+
+Extension séparée, **sans habillage**, construite par le même `npm run build` dans `dist/extension-lite/` (et empaquetée par `npm run pack`
+dans `rg-system-actualisation-<version>.zip`). Elle partage la version (`package.json`) et les icônes avec l'extension « thème ».
+
+| Fichier | Rôle |
+|---|---|
+| `src/lite/content.js` | Actualisation douce (clic sur le lien « Tickets » du menu), cadran (attribut `data-rgx-ar` sur `button.refresh-widget`), relevé des tickets toutes les 60 s et comparaison. Réglages et état dans `chrome.storage.local` |
+| `src/lite/background.js` | Affiche les notifications Windows (via Edge), notification de bienvenue à l'installation, diagnostic de l'autorisation, ouverture du bon écran au clic |
+| `src/lite/popup.html`, `popup.css`, `popup.js` | Panneau : interrupteurs, notification de test, dernier relevé, autorisation d'Edge |
+| `src/lite/lite.css` | Seul CSS : la pastille du compte à rebours (aucune autre règle : contrôlé par `npm test`) |
+| `src/lite/manifest.template.json` | Manifest V3, permissions `notifications` et `storage` seulement |
+
+**Repères sensibles à une refonte de RG** (en tête de `content.js`) : le lien « Tickets » du menu (`#menu-details a[href$="/page/ticket"]`), le
+nœud racine (`#tree [data-testid="tree-node"][data-node-id]`, première ligne de l'arbre), le bouton `button.refresh-widget` et la requête
+`/action/page/ticket/filter` (tableau `table.ticket-table`, lignes `tr.ticket[data-ticket]`, colonnes lues par leur intitulé). Une refonte de RG
+a déjà cassé les deux premiers : **aucune notification n'était envoyée**.
+
+**Tester sans extension** : la page de test `tests/fixtures/ticket.html` (locale, non versionnée) avec un faux `chrome.storage` et `chrome.runtime`,
+et `page.route` pour simuler deux relevés successifs (voir l'historique du projet). Sur le vrai site, injecter `dist/extension-lite/content.js`
+dans la page connectée ; ne **jamais** ouvrir un second contexte de navigateur avec la même session (redirections `/login` en boucle).

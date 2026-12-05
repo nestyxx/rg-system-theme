@@ -1,4 +1,4 @@
-// Serveur de dev local : sert dist/ (thème), dist/extension/ (content.js) et test/ (bancs de test,
+// Serveur de dev local : sert dist/ (thème), dist/extension/ (content.js) et tests/ (bancs de test,
 // fixtures de pages RG) avec CORS.  Usage : npm run serve  puis  http://localhost:4173/
 import http from 'node:http';
 import { readFile, readdir } from 'node:fs/promises';
@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dirs = [path.join(root, 'dist'), path.join(root, 'dist', 'extension'), path.join(root, 'test'), path.join(root, 'maquette')];
+const dirs = [path.join(root, 'dist'), path.join(root, 'dist', 'extension'), path.join(root, 'tests')];
 const port = Number(process.env.PORT || 4173);
 const types = {
   '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json',
@@ -28,10 +28,10 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '');
 
-  // Fixtures et ressources : chemin relatif à test/ (ex. /fixtures/tickets.html, /fixtures/assets/xxx.svg)
+  // Fixtures et ressources : chemin relatif à tests/ (ex. /fixtures/tickets.html, /fixtures/assets/xxx.svg)
   if (rel.startsWith('fixtures/')) {
-    const p = path.normalize(path.join(root, 'test', rel));
-    if (!p.startsWith(path.join(root, 'test'))) return send(res, 403, 'interdit');
+    const p = path.normalize(path.join(root, 'tests', rel));
+    if (!p.startsWith(path.join(root, 'tests'))) return send(res, 403, 'interdit');
     try {
       const buf = await readFile(p);
       return send(res, 200, buf, types[path.extname(p)] || 'application/octet-stream');
@@ -41,12 +41,12 @@ http.createServer(async (req, res) => {
   // Page d'index : liste des fixtures
   if (rel === '' || rel === 'index.html') {
     let list = [];
-    try { list = (await readdir(path.join(root, 'test', 'fixtures'))).filter((f) => f.endsWith('.html')).sort(); } catch { /* aucune fixture */ }
+    try { list = (await readdir(path.join(root, 'tests', 'fixtures'))).filter((f) => f.endsWith('.html')).sort(); } catch { /* aucune fixture */ }
     const links = list.map((f) => `<li><a href="/fixtures/${f}">${f}</a> — <a href="/fixtures/${f}?theme=dark">sombre</a></li>`).join('');
     return send(res, 200, `<!doctype html><meta charset=utf-8><title>Fixtures</title><h1>Fixtures (${list.length})</h1><ul>${links}</ul>`, 'text/html');
   }
 
-  // Fichiers du thème et bancs de test : recherche par nom dans dist/, dist/extension/, test/
+  // Fichiers du thème et bancs de test : recherche par nom dans dist/, dist/extension/, tests/
   const name = path.basename(rel);
   for (const dir of dirs) {
     try {
