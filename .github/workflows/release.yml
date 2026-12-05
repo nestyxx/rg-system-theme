@@ -24,6 +24,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/rg-system-theme-*.zip \
+          gh release create "$GITHUB_REF_NAME" dist/rg-system-*.zip \
             --title "$GITHUB_REF_NAME" \
-            --notes "Extension Edge / Chrome à charger en mode développeur (voir le README). Détail des changements : CHANGELOG.md."
+            --notes "Deux extensions Edge / Chrome à charger en mode développeur (voir le README) : rg-system-theme (thème complet) et rg-system-actualisation (sans habillage : cadran d'actualisation et notifications). Détail des changements : CHANGELOG.md."

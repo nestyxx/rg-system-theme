@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 3.6.1 — 2026-12-05
+
+- Publication : la release n'embarquait que le zip du thème ; le zip de la variante « Actualisation et notifications » (`rg-system-actualisation-<version>.zip`) est maintenant joint lui aussi. Aucun changement dans les extensions.
+
 ## 3.6.0 — 2026-12-05
 
 - **Nouvelle variante « RG System – Actualisation et notifications »** (`dist/extension-lite`, zip `rg-system-actualisation-<version>.zip` dans la release), pour qui n'a plus besoin du thème : aucun habillage, seulement le cadran d'actualisation (pastille de compte à rebours près du bouton « Actualisation auto ») et les notifications Windows. Réglages dans `chrome.storage.local` (le panneau fonctionne sans onglet RG), notifications **activées par défaut**, notification de bienvenue à l'installation, bouton de test, état du dernier relevé et autorisation d'Edge dans le panneau, permissions réduites à `notifications` et `storage`.
